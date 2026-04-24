@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOGUE WORLD — Lumea Modei</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@300;400;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink-lightest: #fff0f5;
+    --pink-light: #ffd6e7;
+    --pink-soft: #ffb3cc;
+    --pink-mid: #ff85a8;
+    --pink-deep: #e05580;
+    --pink-dark: #b8365a;
+    --cream: #fff8f0;
+    --gold: #c9a84c;
+    --charcoal: #2a2228;
+    --dark-text: #1a1420;
+    --muted: #8a7080;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--pink-lightest);
+    color: var(--dark-text);
+    overflow-x: hidden;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(255,240,245,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--pink-light);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 3rem; height: 68px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem; font-weight: 700;
+    letter-spacing: 4px; color: var(--pink-dark);
+    text-transform: uppercase;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--muted); text-decoration: none; font-weight: 500;
+    transition: color 0.3s; cursor: pointer;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--pink-dark); }
+
+  /* ===== PAGES ===== */
+  .page { display: block; min-height: 100vh; padding-top: 68px; }
+  
+
+  /* ===== PAGE 1: HERO ===== */
+  .hero {
+    min-height: calc(100vh - 68px);
+    display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+    padding: 4rem 5rem;
+    background: linear-gradient(135deg, var(--pink-lightest) 0%, #ffe4ee 50%, var(--pink-lightest) 100%);
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute;
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,180,200,0.3), transparent 70%);
+    top: -100px; right: -100px; pointer-events: none;
+  }
+  .hero-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    line-height: 1.05; font-weight: 700;
+    color: var(--charcoal);
+  }
+  .hero-text h1 em { color: var(--pink-dark); font-style: italic; }
+  .hero-text .subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem; color: var(--muted);
+    margin: 1.5rem 0 2.5rem; font-weight: 300; letter-spacing: 1px;
+  }
+  .hero-stats { display: flex; gap: 2.5rem; margin-top: 3rem; }
+  .stat-box { text-align: center; }
+  .stat-box .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; font-weight: 700; color: var(--pink-dark);
+  }
+  .stat-box .lbl { font-size: 0.7rem; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; }
+
+  .hero-visual {
+    display: flex; flex-direction: column; align-items: center; gap: 1.5rem;
+    position: relative;
+  }
+  .fashion-card {
+    background: white; border-radius: 24px;
+    padding: 2rem; width: 100%; max-width: 340px;
+    box-shadow: 0 20px 60px rgba(224,85,128,0.15);
+    position: relative; overflow: hidden;
+    transition: transform 0.4s ease; cursor: pointer;
+  }
+  .fashion-card:hover { transform: translateY(-8px) rotate(1deg); }
+  .fashion-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--pink-mid), var(--gold));
+  }
+  .card-emoji { font-size: 3rem; margin-bottom: 0.8rem; display: block; }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; color: var(--charcoal); margin-bottom: 0.4rem;
+  }
+  .card-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
+  .card-tag {
+    display: inline-block; margin-top: 1rem;
+    background: var(--pink-light); color: var(--pink-dark);
+    font-size: 0.65rem; letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 4px 12px; border-radius: 20px;
+  }
+
+  .cta-btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--pink-dark); color: white;
+    padding: 1rem 2.5rem; border-radius: 50px; border: none;
+    font-family: 'Montserrat', sans-serif; font-size: 0.8rem;
+    letter-spacing: 2px; text-transform: uppercase; cursor: pointer;
+    transition: all 0.3s; font-weight: 500;
+  }
+  .cta-btn:hover { background: var(--pink-deep); transform: scale(1.04); }
+
+  /* ===== PAGE 2: TENDINTE ===== */
+  .page-header {
+    text-align: center; padding: 4rem 2rem 3rem;
+    background: linear-gradient(180deg, #ffe0ee, var(--pink-lightest));
+  }
+  .page-header .eyebrow {
+    font-size: 0.7rem; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); font-weight: 600; margin-bottom: 1rem;
+  }
+  .page-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem); color: var(--charcoal);
+  }
+  .page-header p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem; color: var(--muted); margin-top: 1rem; font-weight: 300;
+  }
+
+  .trends-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem; padding: 2rem 4rem 4rem;
+  }
+  .trend-card {
+    background: white; border-radius: 20px; overflow: hidden;
+    box-shadow: 0 8px 30px rgba(224,85,128,0.1);
+    transition: all 0.4s; cursor: pointer;
+  }
+  .trend-card:hover { transform: translateY(-10px); box-shadow: 0 20px 50px rgba(224,85,128,0.2); }
+  .trend-img {
+    height: 200px; display: flex; align-items: center; justify-content: center;
+    font-size: 5rem; position: relative;
+  }
+  .trend-img.pink-bg { background: linear-gradient(135deg, #ffe4ee, #ffb3cc); }
+  .trend-img.cream-bg { background: linear-gradient(135deg, #fff0e0, #ffd6a0); }
+  .trend-img.lavender-bg { background: linear-gradient(135deg, #f0e4ff, #d4b3ff); }
+  .trend-img.mint-bg { background: linear-gradient(135deg, #e4fff0, #b3ffd4); }
+  .trend-img.blush-bg { background: linear-gradient(135deg, #ffe4f0, #ffc8d8); }
+  .trend-img.sky-bg { background: linear-gradient(135deg, #e4f4ff, #b3d8ff); }
+  .trend-body { padding: 1.5rem; }
+  .trend-season {
+    font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--pink-deep); font-weight: 600;
+  }
+  .trend-body h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; margin: 0.5rem 0; color: var(--charcoal);
+  }
+  .trend-body p { font-size: 0.82rem; color: var(--muted); line-height: 1.7; }
+  .trend-vote { display: flex; align-items: center; gap: 0.8rem; margin-top: 1.2rem; }
+  .vote-btn {
+    background: var(--pink-lightest); border: 1px solid var(--pink-light);
+    border-radius: 20px; padding: 6px 16px; cursor: pointer;
+    font-size: 0.8rem; color: var(--pink-dark); transition: all 0.2s;
+    font-family: 'Montserrat', sans-serif;
+  }
+  .vote-btn:hover, .vote-btn.voted { background: var(--pink-dark); color: white; border-color: var(--pink-dark); }
+  .vote-count { font-size: 0.75rem; color: var(--muted); }
+
+  /* ===== PAGE 3: CASE DE MODA ===== */
+  .houses-section { padding: 2rem 4rem 4rem; }
+  .houses-filter {
+    display: flex; gap: 1rem; margin-bottom: 2.5rem;
+    flex-wrap: wrap; justify-content: center;
+  }
+  .filter-btn {
+    padding: 8px 24px; border-radius: 30px; cursor: pointer;
+    font-size: 0.75rem; letter-spacing: 1.5px; text-transform: uppercase;
+    font-family: 'Montserrat', sans-serif; font-weight: 500;
+    border: 1.5px solid var(--pink-soft); background: transparent;
+    color: var(--muted); transition: all 0.3s;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--pink-dark); color: white; border-color: var(--pink-dark);
+  }
+  .houses-timeline { max-width: 900px; margin: 0 auto; }
+  .timeline-item {
+    display: grid; grid-template-columns: 100px 1fr;
+    gap: 2rem; margin-bottom: 2.5rem; align-items: start;
+    opacity: 0; transform: translateX(-20px);
+    animation: slideIn 0.5s forwards;
+  }
+  @keyframes slideIn { to { opacity: 1; transform: translateX(0); } }
+  .timeline-year {
+    text-align: right;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; color: var(--pink-light); font-weight: 700;
+    line-height: 1; padding-top: 0.3rem;
+  }
+  .timeline-content {
+    background: white; border-radius: 16px; padding: 1.5rem;
+    border-left: 3px solid var(--pink-mid);
+    box-shadow: 0 4px 20px rgba(224,85,128,0.08);
+    position: relative;
+  }
+  .timeline-content::before {
+    content: ''; position: absolute;
+    left: -9px; top: 1.2rem; width: 15px; height: 15px;
+    border-radius: 50%; background: var(--pink-mid);
+    border: 3px solid white; box-shadow: 0 0 0 2px var(--pink-mid);
+  }
+  .house-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; color: var(--charcoal); margin-bottom: 0.3rem;
+  }
+  .house-founder { font-size: 0.72rem; color: var(--gold); letter-spacing: 1.5px; text-transform: uppercase; }
+  .house-desc { font-size: 0.82rem; color: var(--muted); margin-top: 0.7rem; line-height: 1.7; }
+  .house-badges { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.8rem; }
+  .badge {
+    font-size: 0.62rem; padding: 3px 10px; border-radius: 10px; letter-spacing: 1px; text-transform: uppercase;
+    background: var(--pink-lightest); color: var(--pink-dark); border: 1px solid var(--pink-light);
+  }
+
+  /* ===== PAGE 4: QUIZ ===== */
+  .quiz-container {
+    max-width: 700px; margin: 2rem auto; padding: 0 2rem 4rem;
+  }
+  .quiz-box {
+    background: white; border-radius: 24px; padding: 2.5rem;
+    box-shadow: 0 10px 40px rgba(224,85,128,0.12);
+  }
+  .quiz-progress {
+    display: flex; gap: 6px; margin-bottom: 2rem;
+  }
+  .progress-dot {
+    height: 6px; flex: 1; border-radius: 3px;
+    background: var(--pink-light); transition: background 0.3s;
+  }
+  .progress-dot.done { background: var(--pink-dark); }
+  .quiz-q {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; color: var(--charcoal); margin-bottom: 0.5rem; line-height: 1.4;
+  }
+  .quiz-hint { font-size: 0.8rem; color: var(--muted); margin-bottom: 2rem; }
+  .quiz-options { display: flex; flex-direction: column; gap: 1rem; }
+  .quiz-option {
+    padding: 1rem 1.5rem; border-radius: 12px;
+    border: 1.5px solid var(--pink-light); background: var(--pink-lightest);
+    cursor: pointer; font-size: 0.9rem; color: var(--charcoal);
+    transition: all 0.25s; font-family: 'Montserrat', sans-serif;
+    text-align: left;
+  }
+  .quiz-option:hover { border-color: var(--pink-mid); background: #fff0f7; transform: translateX(6px); }
+  .quiz-option.selected { border-color: var(--pink-dark); background: #ffe0ee; color: var(--pink-dark); font-weight: 500; }
+  .quiz-nav { display: flex; justify-content: space-between; margin-top: 2rem; align-items: center; }
+  .quiz-step { font-size: 0.75rem; color: var(--muted); letter-spacing: 1px; }
+  .result-box { text-align: center; padding: 1rem 0; }
+  .result-icon { font-size: 5rem; margin-bottom: 1rem; display: block; }
+  .result-title {
+    font-family: 'Playfair Display', serif; font-size: 2rem;
+    color: var(--pink-dark); margin-bottom: 0.5rem;
+  }
+  .result-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.8; margin-bottom: 1.5rem; }
+
+  /* ===== PAGE 5: CURIOZITATI ===== */
+  .facts-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem; padding: 2rem 4rem 4rem;
+  }
+  .fact-card {
+    background: white; border-radius: 20px; padding: 2rem;
+    box-shadow: 0 6px 25px rgba(224,85,128,0.08);
+    position: relative; overflow: hidden; transition: all 0.35s;
+    cursor: pointer;
+  }
+  .fact-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(224,85,128,0.18); }
+  .fact-card .accent {
+    position: absolute; top: 0; right: 0;
+    width: 80px; height: 80px;
+    background: linear-gradient(135deg, var(--pink-lightest), var(--pink-light));
+    border-radius: 0 0 0 80px;
+    display: flex; align-items: flex-start; justify-content: flex-end;
+    padding: 10px 14px; font-size: 1.5rem;
+  }
+  .fact-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem; color: var(--pink-light); font-weight: 700;
+    line-height: 1; margin-bottom: 0.5rem;
+  }
+  .fact-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--charcoal); margin-bottom: 0.7rem; }
+  .fact-text { font-size: 0.82rem; color: var(--muted); line-height: 1.8; }
+  .fact-reveal {
+    margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--pink-lightest);
+    font-size: 0.78rem; color: var(--pink-dark); font-style: italic;
+    display: none;
+  }
+  .fact-card.open .fact-reveal { display: block; }
+  .fact-toggle {
+    margin-top: 1rem; background: none; border: none; cursor: pointer;
+    font-size: 0.72rem; color: var(--pink-deep); letter-spacing: 1px;
+    text-transform: uppercase; font-family: 'Montserrat', sans-serif;
+    font-weight: 600; padding: 0;
+  }
+
+  /* ===== CAROUSEL ===== */
+  .carousel-section {
+    padding: 3rem 2rem; background: #fff5f9; overflow: hidden;
+  }
+  .carousel-title { text-align: center; margin-bottom: 2rem; }
+  .carousel-title h3 { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--charcoal); }
+  .carousel-track-wrap { overflow: hidden; position: relative; }
+  .carousel-track {
+    display: flex; gap: 1.5rem;
+    animation: scrollTrack 30s linear infinite;
+    width: max-content;
+  }
+  .carousel-track:hover { animation-play-state: paused; }
+  @keyframes scrollTrack {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .carousel-item {
+    background: white; border-radius: 16px; padding: 1.5rem 2rem;
+    min-width: 220px; text-align: center; flex-shrink: 0;
+    border: 1px solid var(--pink-light);
+  }
+  .carousel-item .ci-icon { font-size: 2.5rem; margin-bottom: 0.5rem; display: block; }
+  .carousel-item .ci-name { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--charcoal); }
+  .carousel-item .ci-desc { font-size: 0.72rem; color: var(--muted); margin-top: 0.3rem; }
+
+  /* ===== SCROLL REVEAL ===== */
+  .reveal { opacity: 0; transform: translateY(30px); transition: all 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--charcoal); color: rgba(255,255,255,0.6);
+    text-align: center; padding: 2.5rem;
+    font-size: 0.75rem; letter-spacing: 1.5px;
+  }
+  footer span { color: var(--pink-soft); font-family: 'Playfair Display', serif; font-style: italic; }
+
+  /* ===== COLOR PALETTE TOOL ===== */
+  .palette-section { padding: 2rem 4rem; }
+  .palette-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--charcoal); margin-bottom: 1.5rem; }
+  .color-wheel-container { display: flex; gap: 3rem; flex-wrap: wrap; align-items: flex-start; }
+  .palette-grid { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .color-swatch {
+    width: 70px; height: 70px; border-radius: 12px; cursor: pointer;
+    transition: transform 0.2s; position: relative;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+  }
+  .color-swatch:hover { transform: scale(1.15); z-index: 1; }
+  .color-swatch .swatch-label {
+    position: absolute; bottom: -22px; left: 50%;
+    transform: translateX(-50%); font-size: 0.6rem;
+    color: var(--muted); text-transform: uppercase; letter-spacing: 1px;
+    white-space: nowrap;
+  }
+  .palette-info {
+    background: white; border-radius: 16px; padding: 1.5rem;
+    min-width: 220px; box-shadow: 0 4px 20px rgba(224,85,128,0.1);
+  }
+  .palette-info h4 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--charcoal); }
+  .palette-info .hex { font-size: 0.8rem; color: var(--muted); margin: 0.3rem 0; font-family: monospace; }
+  .palette-info .desc { font-size: 0.78rem; color: var(--muted); line-height: 1.6; margin-top: 0.5rem; }
+
+  /* ===== TOOLTIP ===== */
+  .tooltip-wrap { position: relative; display: inline-block; }
+  .tooltip-content {
+    position: absolute; bottom: 120%; left: 50%; transform: translateX(-50%);
+    background: var(--charcoal); color: white; border-radius: 8px;
+    padding: 8px 14px; font-size: 0.72rem; white-space: nowrap;
+    opacity: 0; pointer-events: none; transition: opacity 0.2s;
+    z-index: 10;
+  }
+  .tooltip-wrap:hover .tooltip-content { opacity: 1; }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; padding: 2rem; }
+    nav { padding: 0 1.5rem; }
+    .nav-links { gap: 1rem; }
+    .nav-links a { font-size: 0.65rem; }
+    .trends-grid, .facts-grid { padding: 1rem; }
+    .houses-section { padding: 1rem; }
+    .palette-section { padding: 1rem 1.5rem; }
+  }
+</style>
+</head>
+
+<body>
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">V<span>O</span>GUE <span style="font-size:0.9rem;">✦</span> WORLD</div>
+  <ul class="nav-links">
+    <li><a href="1_home.html" id="nav-home" class="active">Acasă</a></li>
+    <li><a href="2_tendinte.html" id="nav-trends">Tendințe</a></li>
+    <li><a href="3_case_de_moda.html" id="nav-houses">Case de Modă</a></li>
+    <li><a href="4_quiz.html" id="nav-quiz">Quiz</a></li>
+    <li><a href="5_curiozitati.html" id="nav-facts">Curiozități</a></li>
+  </ul>
+</nav>
+<!-- ===== PAGE 1: HOME ===== -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-text">
+      <p style="font-size:0.7rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;">✦ Bine ai venit în</p>
+      <h1>Lumea<br><em>Fascinantă</em><br>a Modei</h1>
+      <p class="subtitle">Explorează tendințele, casele de modă legendare<br>și secretele din culisele fashion-ului mondial</p>
+      <a href="2_tendinte.html"><button class="cta-btn">Explorează ↗</button></a>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="num" id="stat1">0</div>
+          <div class="lbl">Ani de modă</div>
+        </div>
+        <div class="stat-box">
+          <div class="num" id="stat2">0</div>
+          <div class="lbl">Case legendare</div>
+        </div>
+        <div class="stat-box">
+          <div class="num" id="stat3">0B$</div>
+          <div class="lbl">Industrie globală</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <a href="2_tendinte.html" style="text-decoration:none;"><div class="fashion-card">
+        <span class="card-emoji">👗</span>
+        <div class="card-title">Tendințe 2025</div>
+        <div class="card-desc">De la quiet luxury la dopamine dressing — descoperă ce e hot în această stagiune</div>
+        <span class="card-tag">↗ Vezi tendințe</span>
+      </div></a>
+      <a href="3_case_de_moda.html" style="text-decoration:none;"><div class="fashion-card" style="margin-left:40px;">
+        <span class="card-emoji">🏛️</span>
+        <div class="card-title">Marile Case de Modă</div>
+        <div class="card-desc">Chanel, Dior, Versace — poveștile incredibile din spatele iconurilor globale</div>
+        <span class="card-tag">↗ Descoperă</span>
+      </div></a>
+    </div>
+  </section>
+
+  <!-- Carousel pe homepage -->
+  <div class="carousel-section reveal">
+    <div class="carousel-title">
+      <p style="font-size:0.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:0.5rem;">Cifre spectaculoase</p>
+      <h3>Moda în cifre</h3>
+    </div>
+    <div class="carousel-track-wrap">
+      <div class="carousel-track" id="carouselTrack"></div>
+    </div>
+  </div>
+
+  <!-- Paleta de culori interactivă -->
+  <div class="palette-section reveal">
+    <div class="palette-title">🎨 Culorile Sezonului — Click pe o culoare!</div>
+    <div class="color-wheel-container">
+      <div>
+        <div class="palette-grid" id="paletteGrid"></div>
+      </div>
+      <div class="palette-info" id="paletteInfo">
+        <h4>Selectează o culoare</h4>
+        <div class="hex"></div>
+        <div class="desc">Apasă pe oricare dintre culorile alăturate pentru a afla mai multe despre tendința ei în modă.</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Creat cu <span>amor</span> pentru lumea modei &nbsp;·&nbsp; VOGUE WORLD © 2025
+  </footer>
+</div>
+
+<script>
+function animateCount(el, target, suffix='', duration=1500) {
+  let start = 0; const step = target / (duration / 16);
+  const t = setInterval(() => {
+    start = Math.min(start + step, target);
+    el.textContent = Math.round(start) + suffix;
+    if (start >= target) clearInterval(t);
+  }, 16);
+}
+setTimeout(() => {
+  animateCount(document.getElementById('stat1'), 170, '+');
+  animateCount(document.getElementById('stat2'), 50, '+');
+  animateCount(document.getElementById('stat3'), 2.5, 'T$');
+}, 400);
+
+const carouselData = [
+  { icon: '👗', name: '1.7 trilioane $', desc: 'piața globală de modă' },
+  { icon: '👠', name: '300 colecții', desc: 'prezentate la Paris Fashion Week' },
+  { icon: '💄', name: '50M angajați', desc: 'în industria fashion global' },
+  { icon: '🧵', name: '1858', desc: 'primul magazin haute couture' },
+  { icon: '👜', name: '€120,000', desc: 'prețul unei rochii haute couture' },
+  { icon: '🌍', name: '4 Fashion Weeks', desc: 'NYC, Londra, Milano, Paris' },
+  { icon: '♻️', name: '92M tone', desc: 'deșeuri textile pe an' },
+  { icon: '📸', name: '1,000+ lookuri', desc: 'fotografiate la fiecare fashion week' },
+];
+function buildCarousel() {
+  const t = document.getElementById('carouselTrack');
+  const doubled = [...carouselData, ...carouselData];
+  t.innerHTML = doubled.map(d => `
+    <div class="carousel-item">
+      <span class="ci-icon">${d.icon}</span>
+      <div class="ci-name">${d.name}</div>
+      <div class="ci-desc">${d.desc}</div>
+    </div>`).join('');
+}
+buildCarousel();
+
+const palette = [
+  { name: 'Ballet Pink', hex: '#FFB3CC', desc: 'Roz Balet — tendința cheie 2025, inspirată de lumea dansului clasic și filmul Barbie.' },
+  { name: 'Peach Fuzz', hex: '#FFBE98', desc: 'Culoarea anului Pantone 2024, un piersică cald și primitor ce domină streetwear-ul.' },
+  { name: 'Butter Yellow', hex: '#FFFACD', desc: 'Galben unt, moale și luminos — perfect pentru piese statement de vară.' },
+  { name: 'Sage Green', hex: '#B2C9A7', desc: 'Verde salvie, nuanță neutră eco-chic adoptată de brandurile sustainable.' },
+  { name: 'Powder Blue', hex: '#B0D4E8', desc: 'Bleu pudrat, o alternativă fresh la albul clasic pentru ținute minimaliste.' },
+  { name: 'Lavender Mist', hex: '#D4B8E0', desc: 'Lavandă delicată — culoarea romantismului discret și a feminității moderne.' },
+  { name: 'Warm Taupe', hex: '#D4B896', desc: 'Taupe cald, baza oricărei garderobe capsulă de lux minimal.' },
+  { name: 'Deep Rose', hex: '#E05580', desc: 'Roz intens, accentul dramatic al stagiunii — pentru piese bold.' },
+  { name: 'Ivory Cream', hex: '#FFF5E1', desc: 'Crem ivoire, synonymul luxului liniștit și al quietluxury-ului.' },
+  { name: 'Dusty Mauve', hex: '#C9A0A0', desc: 'Mauve prăfuit, nuanță sofisticată între roz și gri — tendință forte.' },
+];
+function buildPalette() {
+  const grid = document.getElementById('paletteGrid');
+  grid.innerHTML = palette.map((c, i) => `
+    <div class="color-swatch tooltip-wrap" style="background:${c.hex};" onclick="showColor(${i})">
+      <div class="swatch-label">${c.name.split(' ')[0]}</div>
+      <div class="tooltip-content">${c.name}</div>
+    </div>`).join('');
+}
+function showColor(i) {
+  const c = palette[i];
+  const info = document.getElementById('paletteInfo');
+  info.innerHTML = `
+    <div style="width:100%;height:60px;border-radius:10px;background:${c.hex};margin-bottom:1rem;"></div>
+    <h4>${c.name}</h4>
+    <div class="hex">${c.hex}</div>
+    <div class="desc">${c.desc}</div>`;
+}
+buildPalette();
+function initReveal() {
+  const els = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => { if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 100); });
+  }, { threshold: 0.1 });
+  els.forEach(el => obs.observe(el));
+}
+initReveal();
+</script>
+</body>
+</html>
